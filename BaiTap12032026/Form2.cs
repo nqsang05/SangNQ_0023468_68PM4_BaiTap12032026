@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace BaiTap12032026
+{
+    public partial class Form2 : Form
+    {
+        public Form2()
+        {
+            InitializeComponent();
+        }
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            string user = txtAccount.Text.Trim();
+            string pass = txtPassword.Text.Trim();
+
+            if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(pass))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ tài khoản và mật khẩu!");
+                return;
+            }
+
+            using (var db = new QLSinhVienEntities()) 
+            {
+                
+                var account = db.tbl_Account.SingleOrDefault(a => a.TenDangNhap == user && a.MatKhau == pass);
+
+                if (account != null)
+                {
+                    MessageBox.Show("Đăng nhập thành công! Quyền của bạn là: " + account.Quyen);
+
+                    this.Hide();
+                    Form1 frm = new Form1();
+                    frm.ShowDialog();
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Tài khoản hoặc mật khẩu không chính xác!");
+                }
+            }
+        }
+
+        private void Login_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtAccount_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            txtAccount.Clear();
+            txtPassword.Clear();
+            txtAccount.Focus();
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
