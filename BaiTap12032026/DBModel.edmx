@@ -17,11 +17,11 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id" Type="nvarchar" MaxLength="20" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="50" />
           <Property Name="Male" Type="nvarchar" MaxLength="10" />
           <Property Name="ClassId" Type="nvarchar" MaxLength="50" />
-          <Property Name="Khoa" Type="nvarchar" MaxLength="10" />
+          <Property Name="Date" Type="datetime" />
         </EntityType>
         <EntityContainer Name="QLSinhVienModelStoreContainer">
           <EntitySet Name="tbl_Account" EntityType="Self.tbl_Account" Schema="dbo" store:Type="Tables" />
@@ -31,19 +31,9 @@
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="QLSinhVienModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
-        <EntityType Name="tbl_sinhvien">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Male" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="ClassId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Khoa" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-        </EntityType>
         <EntityContainer Name="QLSinhVienEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="tbl_sinhvien" EntityType="Self.tbl_sinhvien" />
           <EntitySet Name="tbl_Account" EntityType="QLSinhVienModel.tbl_Account" />
+          <EntitySet Name="tbl_sinhvien" EntityType="QLSinhVienModel.tbl_sinhvien" />
         </EntityContainer>
         <EntityType Name="tbl_Account">
           <Key>
@@ -53,29 +43,39 @@
           <Property Name="MatKhau" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Quyen" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="tbl_sinhvien">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Male" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ClassId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="QLSinhVienModelStoreContainer" CdmEntityContainer="QLSinhVienEntities">
-          <EntitySetMapping Name="tbl_sinhvien">
-            <EntityTypeMapping TypeName="QLSinhVienModel.tbl_sinhvien">
-              <MappingFragment StoreEntitySet="tbl_sinhvien">
-                <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Male" ColumnName="Male" />
-                <ScalarProperty Name="ClassId" ColumnName="ClassId" />
-                <ScalarProperty Name="Khoa" ColumnName="Khoa" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="tbl_Account">
             <EntityTypeMapping TypeName="QLSinhVienModel.tbl_Account">
               <MappingFragment StoreEntitySet="tbl_Account">
                 <ScalarProperty Name="Quyen" ColumnName="Quyen" />
                 <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
                 <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_sinhvien">
+            <EntityTypeMapping TypeName="QLSinhVienModel.tbl_sinhvien">
+              <MappingFragment StoreEntitySet="tbl_sinhvien">
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="ClassId" ColumnName="ClassId" />
+                <ScalarProperty Name="Male" ColumnName="Male" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

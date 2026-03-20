@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace BaiTap12032026
 {
-    public partial class Form2 : Form
+    public partial class frm_Login : Form
     {
-        public Form2()
+        public frm_Login()
         {
             InitializeComponent();
         }
@@ -38,7 +38,7 @@ namespace BaiTap12032026
                     MessageBox.Show("Đăng nhập thành công! Quyền của bạn là: " + account.Quyen);
 
                     this.Hide();
-                    Form1 frm = new Form1();
+                    frm_QLSV frm = new frm_QLSV();
                     frm.ShowDialog();
                     this.Close();
                 }
@@ -67,6 +67,21 @@ namespace BaiTap12032026
         }
 
         private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
         {
 
         }

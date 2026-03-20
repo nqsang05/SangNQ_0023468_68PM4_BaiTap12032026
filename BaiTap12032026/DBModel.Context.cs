@@ -25,7 +25,7 @@ namespace BaiTap12032026
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<tbl_sinhvien> tbl_sinhvien { get; set; }
         public virtual DbSet<tbl_Account> tbl_Account { get; set; }
+        public virtual DbSet<tbl_sinhvien> tbl_sinhvien { get; set; }
     }
 }

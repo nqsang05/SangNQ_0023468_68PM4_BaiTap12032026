@@ -14,10 +14,10 @@ namespace BaiTap12032026
     
     public partial class tbl_sinhvien
     {
-        public int id { get; set; }
+        public string id { get; set; }
         public string Name { get; set; }
         public string Male { get; set; }
         public string ClassId { get; set; }
-        public string Khoa { get; set; }
+        public Nullable<System.DateTime> Date { get; set; }
     }
 }

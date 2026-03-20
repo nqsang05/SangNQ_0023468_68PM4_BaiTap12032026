@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36511.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaiTap12032026", "BaiTap12032026\BaiTap12032026.csproj", "{D1DCA4A1-7F52-4F96-A706-5E5C36F8D2BD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaiTap15032026", "BaiTap12032026\BaiTap15032026.csproj", "{D1DCA4A1-7F52-4F96-A706-5E5C36F8D2BD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
