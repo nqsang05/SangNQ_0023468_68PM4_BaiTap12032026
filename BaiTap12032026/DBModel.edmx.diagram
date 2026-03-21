@@ -5,8 +5,9 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="90cdf866d05a473dac6abaf3d3a3bbf1" Name="Diagram1" ZoomLevel="80">
-        <EntityTypeShape EntityType="QLSinhVienModel.tbl_Account" Width="1.5" PointX="3.375" PointY="0.875" />
         <EntityTypeShape EntityType="QLSinhVienModel.tbl_sinhvien" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="QLSinhVienModel.tbl_Account" Width="1.5" PointX="3.375" PointY="0.75" />
+        <EntityTypeShape EntityType="QLSinhVienModel.tbl_lop" Width="1.5" PointX="0.75" PointY="3.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

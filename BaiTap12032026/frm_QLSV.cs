@@ -42,6 +42,7 @@ namespace BaiTap12032026
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            LoadComboBoxLop();
             Clear();
             this.ActiveControl = txtName;
             LoadData();
@@ -66,12 +67,21 @@ namespace BaiTap12032026
 
             using (QLSinhVienEntities db = new QLSinhVienEntities())
             {
-                // Kiểm tra trùng mã trước khi thêm
+
                 string checkId = txtId.Text.Trim();
                 if (db.tbl_sinhvien.Any(x => x.id == checkId))
                 {
                     MessageBox.Show("Mã Sinh Viên này đã tồn tại!");
                     return;
+                }
+
+                if (cmbMaLop.SelectedValue != null)
+                {
+                    model.ClassId = cmbMaLop.SelectedValue.ToString();
+                }
+                else
+                {
+                    model.ClassId = "";
                 }
 
                 model.id = checkId;
@@ -131,6 +141,11 @@ namespace BaiTap12032026
                             dtpNgaySinh.Value = model.Date.Value;
                         else
                             dtpNgaySinh.Value = DateTime.Now;
+
+                        if (model.ClassId != null)
+                        {
+                            cmbMaLop.SelectedValue = model.ClassId;
+                        }
                     }
                 }
 
@@ -182,6 +197,15 @@ namespace BaiTap12032026
                     sv.ClassId = cmbMaLop.Text.Trim();
                     sv.Date = dtpNgaySinh.Value;
 
+                    if (cmbMaLop.SelectedValue != null)
+                    {
+                        model.ClassId = cmbMaLop.SelectedValue.ToString();
+                    }
+                    else
+                    {
+                        model.ClassId = "";
+                    }
+
                     db.Entry(sv).State = EntityState.Modified;
                     db.SaveChanges();
 
@@ -210,6 +234,21 @@ namespace BaiTap12032026
         private void dtpNgaySinh_ValueChanged(object sender, EventArgs e)
         {
 
+        }
+        void LoadComboBoxLop()
+        {
+            using (QLSinhVienEntities db = new QLSinhVienEntities())
+            {
+                var listLop = db.tbl_lop.ToList();
+
+                cmbMaLop.DataSource = listLop;
+
+                cmbMaLop.DisplayMember = "TenLop";
+
+                cmbMaLop.ValueMember = "ClassId";
+
+                cmbMaLop.SelectedIndex = -1;
+            }
         }
     }
 }

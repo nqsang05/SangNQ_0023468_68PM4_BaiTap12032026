@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace BaiTap12032026
 {
@@ -31,15 +32,24 @@ namespace BaiTap12032026
             using (var db = new QLSinhVienEntities()) 
             {
                 
-                var account = db.tbl_Account.SingleOrDefault(a => a.TenDangNhap == user && a.MatKhau == pass);
+                var account = db.tbl_Account.SingleOrDefault(u => u.TenDangNhap == user && u.MatKhau == pass);
 
                 if (account != null)
                 {
                     MessageBox.Show("Đăng nhập thành công! Quyền của bạn là: " + account.Quyen);
 
                     this.Hide();
-                    frm_QLSV frm = new frm_QLSV();
-                    frm.ShowDialog();
+
+                    if (account.Quyen == "Admin_QLSV")
+                    {
+                        frm_QLSV frm = new frm_QLSV();
+                        frm.ShowDialog();
+                    }
+                    else if (account.Quyen == "Admin_QLLH")
+                    {
+                        frm_QLLH frm = new frm_QLLH();
+                        frm.ShowDialog();
+                    }
                     this.Close();
                 }
                 else
